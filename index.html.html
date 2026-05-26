@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Física II: Ondas e Oscilações</title>
+    <!-- Tailwind CSS para estilização moderna e limpa -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar para o painel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER / TOPO -->
+    <header class="bg-indigo-900 text-white shadow-lg py-6 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="text-indigo-300 text-sm font-semibold tracking-wider uppercase">Física II - Engenharia</span>
+                <h1 class="text-3xl font-bold">Portfólio Digital: Fundamentos de Ondas</h1>
+            </div>
+            <div class="flex items-center gap-3 bg-indigo-800/50 px-4 py-2 rounded-lg border border-indigo-700">
+                <i class="fa-solid fa-graduation-cap text-indigo-300 text-xl"></i>
+                <span class="text-sm font-medium">Capítulo 16 - Resumo e Simulações</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <!-- MENU LATERAL DE ABAS -->
+        <div class="lg:col-span-1 flex flex-col gap-2">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Conteúdos</p>
+                <nav class="flex flex-col gap-1">
+                    <button onclick="changeTab('tab-intro')" id="btn-tab-intro" class="tab-btn w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 bg-indigo-50 text-indigo-600">
+                        <i class="fa-solid fa-book-open"></i> 1. Introdução
+                    </button>
+                    <button onclick="changeTab('tab-tipos')" id="btn-tab-tipos" class="tab-btn w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-wave-square"></i> 2. Tipos de Ondas
+                    </button>
+                    <button onclick="changeTab('tab-seno')" id="btn-tab-seno" class="tab-btn w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-sliders"></i> 3. Onda Senoidal Lab
+                    </button>
+                    <button onclick="changeTab('tab-vel')" id="btn-tab-vel" class="tab-btn w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-gauge"></i> 4. v vs v<sub>y</sub> (Velocidades)
+                    </button>
+                    <button onclick="changeTab('tab-ressonancia')" id="btn-tab-ressonancia" class="tab-btn w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-bolt-lightning"></i> 5. Forçadas & Ressonância
+                    </button>
+                    <button onclick="changeTab('tab-resumo')" id="btn-tab-resumo" class="tab-btn w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-clipboard-list"></i> 6. Fórmulas Chave
+                    </button>
+                </nav>
+            </div>
+
+            <!-- CARD INFORMATIVO DO PORTFÓLIO -->
+            <div class="bg-slate-800 text-white p-5 rounded-xl shadow-sm">
+                <h4 class="font-bold text-lg mb-2"><i class="fa-regular fa-lightbulb text-yellow-400 mr-2"></i>Como usar?</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">Navegue pelas abas para ler os resumos teóricos baseados nos slides do seu professor. Use as simulações interativas para visualizar os conceitos em tempo real!</p>
+            </div>
+        </div>
+
+        <!-- PAINEL DE CONTEÚDO (ABAS) -->
+        <div class="lg:col-span-3 bg-white p-8 rounded-2xl shadow-sm border border-slate-200 min-h-[500px] flex flex-col justify-between">
+            
+            <!-- ABA 1: INTRODUÇÃO -->
+            <div id="tab-intro" class="tab-content">
+                <h2 class="text-2xl font-bold text-slate-800 border-b pb-3 mb-6"><i class="fa-solid fa-book-open text-indigo-600 mr-2"></i>1. Introdução e Objetivos</h2>
+                <div class="prose max-w-none text-slate-600 space-y-4">
+                    <p class="text-lg leading-relaxed">
+                        Este portfólio reúne de maneira dinâmica e interativa os conceitos fundamentais da **Física de Ondas Mecânicas**, baseado diretamente nos slides e fórmulas fornecidos nas aulas do Capítulo 16 do Halliday.
+                    </p>
+                    <p class="leading-relaxed">
+                        Ao contrário do movimento de partículas individuais, a propagação de ondas envolve a transmissão de uma perturbação através de um meio contínuo. Compreender a matemática por trás dessa propagação é crucial para o desenvolvimento de soluções na engenharia estrutural, telecomunicações e acústica.
+                    </p>
+                    <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 mt-6">
+                        <h4 class="font-bold text-indigo-900 mb-2">Metas do Aprendizado:</h4>
+                        <ul class="list-disc list-inside space-y-2 text-indigo-950">
+                            <li>Diferenciar ondas transversais de longitudinais visualmente.</li>
+                            <li>Compreender o papel de cada variável física na equação geral da onda.</li>
+                            <li>Aprender a calcular e diferenciar a velocidade da onda da velocidade transversal de suas partículas.</li>
+                            <li>Entender fisicamente o fenômeno crítico da Ressonância.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: TIPOS DE ONDAS -->
+            <div id="tab-tipos" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-slate-800 border-b pb-3 mb-6"><i class="fa-solid fa-wave-square text-indigo-600 mr-2"></i>2. Classificação e Direção</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="border border-slate-100 p-5 rounded-xl bg-slate-50/50">
+                        <h3 class="font-bold text-slate-800 text-lg mb-2"><i class="fa-solid fa-arrows-up-down text-indigo-600 mr-2"></i>Transversais</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">A oscilação das partículas do meio ocorre de forma perpendicular (formando 90°) com a direção de avanço da energia.</p>
+                    </div>
+                    <div class="border border-slate-100 p-5 rounded-xl bg-slate-50/50">
+                        <h3 class="font-bold text-slate-800 text-lg mb-2"><i class="fa-solid fa-arrows-left-right text-indigo-600 mr-2"></i>Longitudinais</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">A oscilação ocorre exatamente na mesma direção em que a onda caminha, gerando zonas alternadas de compressão e dilatação (como o som).</p>
+                    </div>
+                </div>
+
+                <!-- Simulação interativa Transversal vs Longitudinal -->
+                <div class="bg-slate-900 p-4 rounded-xl shadow-inner relative">
+                    <div class="absolute top-4 left-4 bg-slate-800/80 text-white text-xs px-2 py-1 rounded">Simulador Interativo</div>
+                    <canvas id="canvas-types" class="w-full h-44 bg-slate-950 rounded-lg"></canvas>
+                </div>
+                <div class="flex justify-center gap-4 mt-3">
+                    <button id="btn-pause-types" onclick="toggleTypesAnimation()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-pause mr-1"></i> Pausar Simulação
+                    </button>
+                </div>
+            </div>
+
+            <!-- ABA 3: LABORATÓRIO SENOIDAL -->
+            <div id="tab-seno" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-slate-800 border-b pb-3 mb-6"><i class="fa-solid fa-sliders text-indigo-600 mr-2"></i>3. Laboratório da Onda Senoidal</h2>
+                <p class="text-slate-600 mb-6">
+                    Mova os sliders abaixo para ajustar a equação matemática da onda e ver como o perfil físico de uma corda se altera instantaneamente!
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Controles -->
+                    <div class="lg:col-span-5 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span>Amplitude (y<sub>m</sub>)</span>
+                                <span id="label-ym" class="text-indigo-600">30 px</span>
+                            </label>
+                            <input type="range" id="slider-ym" min="10" max="60" value="30" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span>Comprimento de Onda (&lambda;)</span>
+                                <span id="label-lambda" class="text-indigo-600">150 px</span>
+                            </label>
+                            <input type="range" id="slider-lambda" min="80" max="300" value="150" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span>Frequência (f)</span>
+                                <span id="label-freq" class="text-indigo-600">1.0 Hz</span>
+                            </label>
+                            <input type="range" id="slider-freq" min="0.2" max="3.0" step="0.1" value="1.0" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span>Fase Inicial (&phi;)</span>
+                                <span id="label-fase" class="text-indigo-600">0 rad</span>
+                            </label>
+                            <input type="range" id="slider-fase" min="0" max="6.28" step="0.1" value="0" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">Direção de Propagação</label>
+                            <div class="flex gap-4 mt-2">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="direction" value="right" checked class="text-indigo-600">
+                                    <span class="ml-2 text-sm text-slate-700">Direita (kx - &omega;t)</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="direction" value="left" class="text-indigo-600">
+                                    <span class="ml-2 text-sm text-slate-700">Esquerda (kx + &omega;t)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico/Simulador -->
+                    <div class="lg:col-span-7 flex flex-col justify-between">
+                        <div class="bg-slate-950 p-4 rounded-xl shadow-inner relative flex-grow flex items-center justify-center min-h-[250px]">
+                            <canvas id="canvas-seno" class="w-full h-64 bg-slate-950 rounded-lg"></canvas>
+                        </div>
+                        <div class="bg-indigo-900 text-white rounded-lg p-3 mt-3 code-font text-center text-sm">
+                            y(x, t) = <span id="math-ym">30</span> sen(<span id="math-k">0.04</span>x <span id="math-sign">-</span> <span id="math-omega">6.28</span>t + <span id="math-phi">0</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4: VELOCIDADES -->
+            <div id="tab-vel" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-slate-800 border-b pb-3 mb-6"><i class="fa-solid fa-gauge text-indigo-600 mr-2"></i>4. Velocidade da Onda vs Velocidade Transversal</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="border border-indigo-100 bg-indigo-50/40 p-5 rounded-xl">
+                        <h4 class="font-bold text-indigo-950 text-base mb-1">Velocidade da Onda (v)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-2">É a velocidade constante com que o desenho/pulso caminha horizontalmente na corda. Depende só da tração e densidade da corda.</p>
+                        <span class="code-font text-indigo-700 font-bold">v = &lambda; · f = &omega; / k</span>
+                    </div>
+                    <div class="border border-rose-100 bg-rose-50/40 p-5 rounded-xl">
+                        <h4 class="font-bold text-rose-950 text-base mb-1">Velocidade Transversal (v<sub>y</sub>)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-2">É a velocidade oscilatória (MHS) com que uma partícula da corda sobe e desce verticalmente. Muda a todo instante.</p>
+                        <span class="code-font text-rose-700 font-bold">v<sub>y</sub> = -&omega;·y<sub>m</sub>·cos(kx - &omega;t)</span>
+                    </div>
+                </div>
+
+                <!-- Simulador dinâmico de velocidades -->
+                <div class="bg-slate-950 p-4 rounded-xl shadow-inner relative mb-4">
+                    <canvas id="canvas-vel" class="w-full h-64 bg-slate-950 rounded-lg"></canvas>
+                </div>
+                <div class="text-center">
+                    <p class="text-slate-500 text-sm italic">Observe o ponto <span class="text-rose-500 font-bold">vermelho</span> na corda: ele apenas sobe e desce em MHS, enquanto as cristas (ondas) viajam horizontalmente.</p>
+                </div>
+            </div>
+
+            <!-- ABA 5: RESSONÂNCIA -->
+            <div id="tab-ressonancia" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-slate-800 border-b pb-3 mb-6"><i class="fa-solid fa-bolt-lightning text-indigo-600 mr-2"></i>5. Oscilações Forçadas & Ressonância</h2>
+                <p class="text-slate-600 mb-6">
+                    Muitas estruturas civis e mecânicas sofrem a ação de forças cíclicas. Esta simulação demonstra a fórmula de amplitude máxima para forças periódicas.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-4 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                        <p class="text-sm font-bold text-slate-700">Controles do Sistema:</p>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Atrito/Amortecimento (b):</label>
+                            <input type="range" id="slider-b" min="0.05" max="1.5" step="0.05" value="0.3" class="w-full">
+                            <span id="label-b" class="text-xs text-indigo-600 font-semibold">0.30 kg/s</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Frequência Natural (&omega;):</label>
+                            <input type="range" id="slider-wn" min="2" max="8" step="0.5" value="5" class="w-full">
+                            <span id="label-wn" class="text-xs text-indigo-600 font-semibold">5.0 rad/s</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-8 flex flex-col">
+                        <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-inner h-60">
+                            <svg id="svg-ressonancia" class="w-full h-full" viewBox="0 0 500 200">
+                                <!-- Eixos -->
+                                <line x1="40" y1="160" x2="480" y2="160" stroke="#475569" stroke-width="2" />
+                                <line x1="40" y1="20" x2="40" y2="160" stroke="#475569" stroke-width="2" />
+                                <!-- Linha da frequência natural -->
+                                <line id="line-wn" x1="250" y1="20" x2="250" y2="160" stroke="#16a34a" stroke-dasharray="4,4" />
+                                <!-- Curva de Ressonância -->
+                                <path id="path-ressonancia" d="" fill="none" stroke="#2563eb" stroke-width="3" />
+                                <!-- Ponto atual -->
+                                <circle id="circle-peak" cx="250" cy="50" r="5" fill="#dc2626" />
+                                <!-- Legendas -->
+                                <text x="440" y="180" font-size="12" fill="#475569" class="font-bold">Freq. Externa (ωd)</text>
+                                <text x="15" y="30" font-size="12" fill="#475569" transform="rotate(-90 15 30)" class="font-bold">Amplitude (xm)</text>
+                            </svg>
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-3 mt-3 text-sm text-indigo-950">
+                            <b>Análise Física:</b> Quando a frequência do vento ou do empurrão (&omega;<sub>d</sub>) se iguala à frequência que o objeto quer vibrar sozinho (&omega;), o denominador da equação cai a quase zero e a amplitude dispara!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 6: RESUMO DAS FÓRMULAS -->
+            <div id="tab-resumo" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-slate-800 border-b pb-3 mb-6"><i class="fa-solid fa-clipboard-list text-indigo-600 mr-2"></i>6. Fórmulas Chave do Portfólio</h2>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-slate-600">
+                        <thead>
+                            <tr class="bg-indigo-50 text-indigo-950">
+                                <th class="px-6 py-4 font-bold text-left border-b">Grandeza Física</th>
+                                <th class="px-6 py-4 font-bold text-left border-b">Equação Clássica</th>
+                                <th class="px-6 py-4 font-bold text-left border-b">O que ela nos diz?</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-slate-800">Número de Onda (k)</td>
+                                <td class="px-6 py-4 code-font text-indigo-600 text-sm">k = 2&pi; / &lambda;</td>
+                                <td class="px-6 py-4 text-sm">Quantos radianos de fase a onda evolui a cada metro espacial.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-slate-800">Frequência Angular (&omega;)</td>
+                                <td class="px-6 py-4 code-font text-indigo-600 text-sm">&omega; = 2&pi;f = 2&pi; / T</td>
+                                <td class="px-6 py-4 text-sm">A taxa de mudança temporal da fase da onda em rad/s.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-slate-800">Velocidade da Onda (v)</td>
+                                <td class="px-6 py-4 code-font text-indigo-600 text-sm">v = &lambda; · f = &omega; / k</td>
+                                <td class="px-6 py-4 text-sm">A rapidez com que as cristas e vales caminham pelo meio material.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-slate-800">Velocidade Transversal (v<sub>y</sub>)</td>
+                                <td class="px-6 py-4 code-font text-indigo-600 text-sm">v<sub>y</sub> = &part;y / &part;t</td>
+                                <td class="px-6 py-4 text-sm">A velocidade com que cada ponto individual da corda sobe e desce.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-semibold text-slate-800">Ressonância (Amplitude x<sub>m</sub>)</td>
+                                <td class="px-6 py-4 code-font text-indigo-600 text-sm">x<sub>m</sub> = F<sub>m</sub> / &radic;[m²(&omega;<sub>d</sub>² - &omega;²)² + b²&omega;<sub>d</sub>²]</td>
+                                <td class="px-6 py-4 text-sm">A amplitude de um oscilador excitado por uma força externa oscilante.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RODAPÉ DO PAINEL -->
+            <div class="border-t pt-4 mt-8 flex justify-between items-center text-sm text-slate-400">
+                <span>Engenharia • Portfólio de Física II</span>
+                <span class="font-semibold text-indigo-600">Conceitos Interativos</span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER DA PÁGINA -->
+    <footer class="bg-indigo-950 text-indigo-300 py-6 text-center text-sm border-t border-indigo-900 mt-12">
+        <p>© 2026 Portfólio de Física II - Conceitos de Ondas e Oscilações</p>
+    </footer>
+
+    <!-- LOGICA DE INTERAÇÃO E CANVAS -->
+    <script>
+        // Função para trocar de abas
+        function changeTab(tabId) {
+            // Esconder todos os conteúdos
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Remover destaque dos botões
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-indigo-600');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+            });
+
+            // Mostrar conteúdo atual
+            document.getElementById(tabId).classList.remove('hidden');
+            // Destacar botão atual
+            document.getElementById('btn-' + tabId).classList.add('bg-indigo-50', 'text-indigo-600');
+            document.getElementById('btn-' + tabId).classList.remove('text-slate-600', 'hover:bg-slate-50');
+
+            // Reiniciar canvases se necessário para evitar bugs de escala no render inicial
+            if (tabId === 'tab-tipos') initTypesCanvas();
+            if (tabId === 'tab-seno') initSenoCanvas();
+            if (tabId === 'tab-vel') initVelCanvas();
+            if (tabId === 'tab-ressonancia') updateRessonanciaSVG();
+        }
+
+        /* -------------------------------------------------------------
+           ABA 2: SIMULADOR DE ONDAS TRANSVERSAL E LONGITUDINAL
+           ------------------------------------------------------------- */
+        let typesCanvas, typesCtx;
+        let typesAnimFrame;
+        let isTypesPlaying = true;
+        let typesTime = 0;
+
+        function initTypesCanvas() {
+            typesCanvas = document.getElementById('canvas-types');
+            if (!typesCanvas) return;
+            typesCtx = typesCanvas.getContext('2d');
+            
+            // Ajustar escala interna do canvas
+            typesCanvas.width = typesCanvas.clientWidth;
+            typesCanvas.height = typesCanvas.clientHeight;
+
+            if (typesAnimFrame) cancelAnimationFrame(typesAnimFrame);
+            isTypesPlaying = true;
+            document.getElementById('btn-pause-types').innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pausar Simulação';
+            animateTypes();
+        }
+
+        function toggleTypesAnimation() {
+            isTypesPlaying = !isTypesPlaying;
+            const btn = document.getElementById('btn-pause-types');
+            if (isTypesPlaying) {
+                btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pausar Simulação';
+                animateTypes();
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Retomar Simulação';
+                cancelAnimationFrame(typesAnimFrame);
+            }
+        }
+
+        function animateTypes() {
+            if (!isTypesPlaying) return;
+            
+            typesCtx.clearRect(0, 0, typesCanvas.width, typesCanvas.height);
+            typesTime += 0.05;
+
+            const width = typesCanvas.width;
+            const height = typesCanvas.height;
+            const row1Y = height * 0.28; // Transversal
+            const row2Y = height * 0.72; // Longitudinal
+
+            // Desenhar legendas no Canvas
+            typesCtx.font = "14px DM Sans";
+            typesCtx.fillStyle = "#94a3b8";
+            typesCtx.fillText("Onda Transversal (Corda)", 20, row1Y - 25);
+            typesCtx.fillText("Onda Longitudinal (Som/Mola)", 20, row2Y - 25);
+
+            const numParticles = 40;
+            const spacing = (width - 40) / numParticles;
+
+            // 1. Desenhar partículas da onda transversal
+            for (let i = 0; i < numParticles; i++) {
+                const x = 20 + i * spacing;
+                const waveK = 2 * Math.PI / 180;
+                const waveOmega = 1.5;
+                const yOffset = 22 * Math.sin(waveK * x - waveOmega * typesTime);
+                
+                typesCtx.beginPath();
+                // Destacar uma única partícula para mostrar que ela só oscila na vertical
+                if (i === 15) {
+                    typesCtx.arc(x, row1Y + yOffset, 6, 0, 2 * Math.PI);
+                    typesCtx.fillStyle = "#ef4444";
+                } else {
+                    typesCtx.arc(x, row1Y + yOffset, 3.5, 0, 2 * Math.PI);
+                    typesCtx.fillStyle = "#6366f1";
+                }
+                typesCtx.fill();
+            }
+
+            // 2. Desenhar partículas da onda longitudinal
+            for (let i = 0; i < numParticles; i++) {
+                const xBase = 20 + i * spacing;
+                const waveK = 2 * Math.PI / 180;
+                const waveOmega = 1.5;
+                // Deslocamento ocorre no eixo X (mesma direção da propagação)
+                const xOffset = 18 * Math.sin(waveK * xBase - waveOmega * typesTime);
+                
+                typesCtx.beginPath();
+                if (i === 15) {
+                    typesCtx.arc(xBase + xOffset, row2Y, 6, 0, 2 * Math.PI);
+                    typesCtx.fillStyle = "#ef4444";
+                } else {
+                    typesCtx.arc(xBase + xOffset, row2Y, 3.5, 0, 2 * Math.PI);
+                    typesCtx.fillStyle = "#10b981";
+                }
+                typesCtx.fill();
+            }
+
+            typesAnimFrame = requestAnimationFrame(animateTypes);
+        }
+
+
+        /* -------------------------------------------------------------
+           ABA 3: LABORATÓRIO DA ONDA SENOIDE
+           ------------------------------------------------------------- */
+        let senoCanvas, senoCtx;
+        let senoAnimFrame;
+        let senoTime = 0;
+
+        // Sliders
+        const sYm = document.getElementById('slider-ym');
+        const sLambda = document.getElementById('slider-lambda');
+        const sFreq = document.getElementById('slider-freq');
+        const sFase = document.getElementById('slider-fase');
+
+        // Valores mostrados textualmente
+        const lYm = document.getElementById('label-ym');
+        const lLambda = document.getElementById('label-lambda');
+        const lFreq = document.getElementById('label-freq');
+        const lFase = document.getElementById('label-fase');
+
+        // Fórmulas na caixa matemática
+        const mYm = document.getElementById('math-ym');
+        const mK = document.getElementById('math-k');
+        const mSign = document.getElementById('math-sign');
+        const mOmega = document.getElementById('math-omega');
+        const mPhi = document.getElementById('math-phi');
+
+        function initSenoCanvas() {
+            senoCanvas = document.getElementById('canvas-seno');
+            if (!senoCanvas) return;
+            senoCtx = senoCanvas.getContext('2d');
+            senoCanvas.width = senoCanvas.clientWidth;
+            senoCanvas.height = senoCanvas.clientHeight;
+
+            if (senoAnimFrame) cancelAnimationFrame(senoAnimFrame);
+            animateSeno();
+        }
+
+        function animateSeno() {
+            senoCtx.clearRect(0, 0, senoCanvas.width, senoCanvas.height);
+            
+            const ym = parseFloat(sYm.value);
+            const lambda = parseFloat(sLambda.value);
+            const freq = parseFloat(sFreq.value);
+            const phi = parseFloat(sFase.value);
+            const direction = document.querySelector('input[name="direction"]:checked').value;
+
+            // Constantes físicas calculadas
+            const k = (2 * Math.PI / lambda);
+            const omega = (2 * Math.PI * freq);
+
+            // Atualizar as legendas na tela
+            lYm.textContent = ym + " px";
+            lLambda.textContent = lambda + " px";
+            lFreq.textContent = freq.toFixed(1) + " Hz";
+            lFase.textContent = phi.toFixed(2) + " rad";
+
+            mYm.textContent = ym;
+            mK.textContent = k.toFixed(3);
+            mSign.textContent = direction === 'right' ? '-' : '+';
+            mOmega.textContent = omega.toFixed(2);
+            mPhi.textContent = phi.toFixed(2);
+
+            // Atualizar tempo de simulação
+            senoTime += 0.016; // Aprox 60 FPS
+
+            const width = senoCanvas.width;
+            const height = senoCanvas.height;
+            const centerY = height / 2;
+
+            // Desenhar eixo horizontal central de referência
+            senoCtx.strokeStyle = "#1e293b";
+            senoCtx.lineWidth = 1;
+            senoCtx.beginPath();
+            senoCtx.moveTo(0, centerY);
+            senoCtx.lineTo(width, centerY);
+            senoCtx.stroke();
+
+            // Desenhar onda senoidal contínua
+            senoCtx.strokeStyle = "#6366f1";
+            senoCtx.lineWidth = 3;
+            senoCtx.beginPath();
+
+            for (let x = 0; x < width; x++) {
+                let phaseTerm = (direction === 'right') 
+                    ? (k * x - omega * senoTime + phi)
+                    : (k * x + omega * senoTime + phi);
+
+                const y = centerY + ym * Math.sin(phaseTerm);
+                
+                if (x === 0) {
+                    senoCtx.moveTo(x, y);
+                } else {
+                    senoCtx.lineTo(x, y);
+                }
+            }
+            senoCtx.stroke();
+
+            senoAnimFrame = requestAnimationFrame(animateSeno);
+        }
+
+        // Adicionar Listeners para os Sliders da aba 3
+        [sYm, sLambda, sFreq, sFase].forEach(slider => {
+            slider.addEventListener('input', () => {
+                if (!senoAnimFrame) initSenoCanvas();
+            });
+        });
+        document.querySelectorAll('input[name="direction"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (!senoAnimFrame) initSenoCanvas();
+            });
+        });
+
+
+        /* -------------------------------------------------------------
+           ABA 4: SIMULADOR DE VELOCIDADES (v vs vy)
+           ------------------------------------------------------------- */
+        let velCanvas, velCtx;
+        let velAnimFrame;
+        let velTime = 0;
+
+        function initVelCanvas() {
+            velCanvas = document.getElementById('canvas-vel');
+            if (!velCanvas) return;
+            velCtx = velCanvas.getContext('2d');
+            velCanvas.width = velCanvas.clientWidth;
+            velCanvas.height = velCanvas.clientHeight;
+
+            if (velAnimFrame) cancelAnimationFrame(velAnimFrame);
+            animateVel();
+        }
+
+        function animateVel() {
+            velCtx.clearRect(0, 0, velCanvas.width, velCanvas.height);
+            velTime += 0.02;
+
+            const width = velCanvas.width;
+            const height = velCanvas.height;
+            const centerY = height / 2;
+
+            const ym = 40;
+            const lambda = 180;
+            const k = (2 * Math.PI / lambda);
+            const omega = 2.0;
+
+            // Desenhar linha de referência
+            velCtx.strokeStyle = "#334155";
+            velCtx.lineWidth = 1;
+            velCtx.beginPath();
+            velCtx.moveTo(0, centerY);
+            velCtx.lineTo(width, centerY);
+            velCtx.stroke();
+
+            // Desenhar a onda progressiva (viaja para a direita)
+            velCtx.strokeStyle = "#4f46e5";
+            velCtx.lineWidth = 3;
+            velCtx.beginPath();
+
+            for (let x = 0; x < width; x++) {
+                const y = centerY + ym * Math.sin(k * x - omega * velTime);
+                if (x === 0) velCtx.moveTo(x, y);
+                else velCtx.lineTo(x, y);
+            }
+            velCtx.stroke();
+
+            // Destacar um ponto em x fixo (ex: x = 200px)
+            const targetX = 200;
+            const targetY = centerY + ym * Math.sin(k * targetX - omega * velTime);
+
+            // Calcular a Velocidade Transversal instantânea neste ponto (vy)
+            // vy = -omega * ym * cos(kx - omega*t)
+            const vy = -omega * ym * Math.cos(k * targetX - omega * velTime);
+
+            // Desenhar vetor velocidade transversal (Seta Vermelha Vertical)
+            velCtx.strokeStyle = "#ef4444";
+            velCtx.lineWidth = 4;
+            velCtx.beginPath();
+            velCtx.moveTo(targetX, targetY);
+            // Multiplicamos por uma escala apenas para visualização confortável
+            velCtx.lineTo(targetX, targetY + vy * 1.5); 
+            velCtx.stroke();
+
+            // Seta no vetor vertical
+            velCtx.fillStyle = "#ef4444";
+            velCtx.beginPath();
+            const arrowDir = vy >= 0 ? 1 : -1;
+            velCtx.moveTo(targetX - 6, targetY + vy * 1.5);
+            velCtx.lineTo(targetX + 6, targetY + vy * 1.5);
+            velCtx.lineTo(targetX, targetY + vy * 1.5 + arrowDir * 8);
+            velCtx.fill();
+
+            // Desenhar vetor velocidade da onda constante (Seta Verde Horizontal no topo)
+            const vOnda = omega / k;
+            const vectorY = 30;
+            velCtx.strokeStyle = "#10b981";
+            velCtx.lineWidth = 4;
+            velCtx.beginPath();
+            velCtx.moveTo(targetX, vectorY);
+            velCtx.lineTo(targetX + 60, vectorY); // Representação visual fixa para v constante
+            velCtx.stroke();
+
+            // Seta no vetor horizontal da onda
+            velCtx.fillStyle = "#10b981";
+            velCtx.beginPath();
+            velCtx.moveTo(targetX + 60, vectorY - 6);
+            velCtx.lineTo(targetX + 60, vectorY + 6);
+            velCtx.lineTo(targetX + 68, vectorY);
+            velCtx.fill();
+
+            // Desenhar a partícula vermelha oscilante
+            velCtx.beginPath();
+            velCtx.arc(targetX, targetY, 7, 0, 2 * Math.PI);
+            velCtx.fillStyle = "#ef4444";
+            velCtx.fill();
+
+            // Textos explicativos dos vetores no Canvas
+            velCtx.font = "13px Fira Code";
+            velCtx.fillStyle = "#ef4444";
+            velCtx.fillText(`vy = ${vy.toFixed(1)} px/s`, targetX + 15, targetY + 5);
+
+            velCtx.fillStyle = "#10b981";
+            velCtx.fillText(`v (onda) = constante`, targetX + 10, vectorY - 10);
+
+            velAnimFrame = requestAnimationFrame(animateVel);
+        }
+
+
+        /* -------------------------------------------------------------
+           ABA 5: GRÁFICO E SIMULAÇÃO DE RESSONÂNCIA
+           ------------------------------------------------------------- */
+        const sB = document.getElementById('slider-b');
+        const sWn = document.getElementById('slider-wn');
+        const lB = document.getElementById('label-b');
+        const lWn = document.getElementById('label-wn');
+
+        const pathRessonancia = document.getElementById('path-ressonancia');
+        const lineWn = document.getElementById('line-wn');
+        const circlePeak = document.getElementById('circle-peak');
+
+        function updateRessonanciaSVG() {
+            const b = parseFloat(sB.value);
+            const omega = parseFloat(sWn.value);
+            const Fm = 10.0;
+            const m = 1.0; // Massa unitária para simplificação
+
+            lB.textContent = b.toFixed(2) + " kg/s";
+            lWn.textContent = omega.toFixed(1) + " rad/s";
+
+            // Dimensões físicas para mapeamento no SVG
+            const xStart = 40;
+            const xEnd = 480;
+            const yZero = 160;
+            const yTop = 20;
+
+            // Escalonamento para o pico dinâmico no gráfico
+            const maxVal = Fm / (b * omega); 
+            const yScale = (yZero - yTop) / (maxVal * 1.2);
+
+            let pathD = "";
+            let peakX = xStart;
+            let peakY = yZero;
+            let maxFoundY = -9999;
+
+            for (let px = xStart; px <= xEnd; px++) {
+                // Frequência externa wd varia de 0 a 12 rad/s
+                const wd = ((px - xStart) / (xEnd - xStart)) * 12;
+
+                if (wd === 0) continue;
+
+                // FÓRMULA DOS SLIDES DO PROFESSOR!
+                const denominator = Math.sqrt(Math.pow(m * (wd*wd - omega*omega), 2) + Math.pow(b * wd, 2));
+                const xm = Fm / denominator;
+
+                let py = yZero - (xm * yScale);
+                if (py < yTop) py = yTop;
+                if (isNaN(py) || py > yZero) py = yZero;
+
+                if (px === xStart) {
+                    pathD += `M ${px} ${py}`;
+                } else {
+                    pathD += ` L ${px} ${py}`;
+                }
+
+                // Achar o ponto exato do pico de maior amplitude para posicionar a bolinha
+                const heightVal = yZero - py;
+                if (heightVal > maxFoundY) {
+                    maxFoundY = heightVal;
+                    peakX = px;
+                    peakY = py;
+                }
+            }
+
+            pathRessonancia.setAttribute('d', pathD);
+
+            // Mover a linha tracejada de referência para a frequência natural
+            const lineX = xStart + (omega / 12) * (xEnd - xStart);
+            lineWn.setAttribute('x1', lineX);
+            lineWn.setAttribute('x2', lineX);
+
+            // Mover marcador do pico de amplitude máximo
+            circlePeak.setAttribute('cx', peakX);
+            circlePeak.setAttribute('cy', peakY);
+        }
+
+        [sB, sWn].forEach(slider => {
+            slider.addEventListener('input', updateRessonanciaSVG);
+        });
+
+
+        // Inicializar a primeira aba ao abrir a página
+        window.onload = function() {
+            changeTab('tab-intro');
+        };
+    </script>
+
+</body>
+</html>
